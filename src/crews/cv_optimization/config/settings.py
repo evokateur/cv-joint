@@ -25,16 +25,16 @@ class Config:
         return self._get_agent_setting("cv_rewriter", "model")
 
     @property
-    def cv_strategist_temperature(self) -> str:
-        return str(self._get_agent_setting("cv_strategist", "temperature"))
+    def cv_strategist_temperature(self) -> Optional[float]:
+        return self._get_agent_setting("cv_strategist", "temperature")
 
     @property
     def cv_strategist_max_tokens(self) -> Optional[int]:
         return self._get_agent_setting("cv_strategist", "max_tokens")
 
     @property
-    def cv_rewriter_temperature(self) -> str:
-        return str(self._get_agent_setting("cv_rewriter", "temperature"))
+    def cv_rewriter_temperature(self) -> Optional[float]:
+        return self._get_agent_setting("cv_rewriter", "temperature")
 
     @property
     def cv_rewriter_max_tokens(self) -> Optional[int]:

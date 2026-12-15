@@ -21,8 +21,8 @@ class Config:
         return self._get_agent_setting("cv_analyst", "model")
 
     @property
-    def cv_analyst_temperature(self) -> str:
-        return str(self._get_agent_setting("cv_analyst", "temperature"))
+    def cv_analyst_temperature(self) -> Optional[float]:
+        return self._get_agent_setting("cv_analyst", "temperature")
 
     @property
     def cv_analyst_max_tokens(self) -> Optional[int]:
