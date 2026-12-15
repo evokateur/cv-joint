@@ -21,8 +21,8 @@ class Config:
         return self._get_agent_setting("job_analyst", "model")
 
     @property
-    def job_analyst_temperature(self) -> str:
-        return str(self._get_agent_setting("job_analyst", "temperature"))
+    def job_analyst_temperature(self) -> Optional[float]:
+        return self._get_agent_setting("job_analyst", "temperature")
 
     @property
     def job_analyst_max_tokens(self) -> Optional[int]:

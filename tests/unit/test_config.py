@@ -327,7 +327,7 @@ class TestTypedConfigWrappers:
         )
 
         assert config.cv_analyst_model == "test-model"
-        assert config.cv_analyst_temperature == "0.2"
+        assert config.cv_analyst_temperature == 0.2
         assert config.cv_analyst_max_tokens == 123
 
     def test_cv_optimization_config_uses_injected_settings(self):
@@ -344,6 +344,15 @@ class TestTypedConfigWrappers:
         )
 
         assert config.cv_strategist_model == "test-model"
+
+    def test_agent_temperature_is_none_when_unset(self):
+        from crews.cv_optimization.config.settings import Config
+
+        config = Config(
+            CrewSettings(agents={"cv_strategist": AgentSettings(model="test-model")})
+        )
+
+        assert config.cv_strategist_temperature is None
 
     def test_job_posting_analysis_config_uses_injected_settings(self):
         from crews.job_posting_analysis.config.settings import Config
