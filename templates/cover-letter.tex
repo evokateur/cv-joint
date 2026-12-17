@@ -79,7 +79,7 @@
     \textbf{(( salutation ))}
 
     (# for paragraph in paragraphs #)
-    (( paragraph | replace("xXcompany", company) | replace("xXposition", position) ))
+    (( paragraph | replace("xXcompany", company) | replace("xXposition", position) | emphasis_tex ))
 
     (# endfor #)
     (( closing ))
