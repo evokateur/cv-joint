@@ -88,3 +88,10 @@ def test_render_document_pdf_leaves_only_pdf(tmp_path):
     assert out.exists()
     # temp-dir compile: destination dir holds only the .pdf, no aux/log/tex litter
     assert sorted(p.name for p in tmp_path.iterdir()) == ["cover-letter.pdf"]
+
+
+def test_render_document_paragraph_emphasis(tmp_path):
+    out = tmp_path / "cover-letter.tex"
+    data = {**COVER_LETTER, "paragraphs": ["I *don't* mind & more."]}
+    render_document(data, "cover-letter", fmt="tex", output_path=str(out))
+    assert r"I \emph{don't} mind \& more." in out.read_text()

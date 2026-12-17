@@ -22,6 +22,14 @@ def escape_tex(text):
     return pattern.sub(lambda match: replacements[match.group()], text)
 
 
+EMPHASIS = re.compile(r"\*([^*\s](?:[^*]*[^*\s])?)\*")
+
+
+def emphasis_tex(text):
+    """Escape text and render Markdown *emphasis* as \\emph{}."""
+    return Markup(EMPHASIS.sub(r"\\emph{\1}", escape_tex(text)))
+
+
 def finalize(value):
     if isinstance(value, Markup):
         return value
@@ -49,4 +57,5 @@ def get_tex_env(template_dir="templates"):
         comment_end_string=")%",
     )
     env.filters["escape_tex"] = escape_tex
+    env.filters["emphasis_tex"] = emphasis_tex
     return env
